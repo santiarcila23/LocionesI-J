@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lociones I & J</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .container {
+            text-align: center;
+            max-width: 1200px;
+            padding: 20px;
+        }
+        h1 {
+            color: #ffffff;
+        }
+        button {
+            background-color: #333333;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #555555;
+        }
+        .catalog {
+            display: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .category {
+            margin: 20px;
+        }
+        .products {
+            display: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .product-card {
+            background-color: #222222;
+            border: 1px solid #444444;
+            border-radius: 5px;
+            margin: 10px;
+            padding: 15px;
+            width: 200px;
+            text-align: center;
+        }
+        .product-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        .cart {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #333333;
+            padding: 20px;
+            border-radius: 5px;
+            display: none;
+            max-width: 300px;
+        }
+        .cart-item {
+            margin-bottom: 10px;
+        }
+        #checkout {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bienvenido a Lociones I & J</h1>
+        <button id="continue-btn">Continuar</button>
+        
+        <div id="categories" class="catalog">
+            <h2>Selecciona una categoría</h2>
+            <button class="category-btn" data-category="arabes">Lociones Árabes</button>
+            <button class="category-btn" data-category="dulces">Lociones Dulces</button>
+            <button class="category-btn" data-category="frescas">Lociones Frescas</button>
+            <button class="category-btn" data-category="florales">Lociones Florales</button>
+            <button class="category-btn" data-category="orientales">Lociones Orientales</button>
+        </div>
+        
+        <div id="products-arabes" class="products">
+            <h2>Lociones Árabes</h2>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/200?text=Locion+Arabe+1" alt="Locion Arabe 1">
+                <h3>Locion Arabe 1</h3>
+                <p>Descripción: Aroma exótico y misterioso.</p>
+                <p>Precio: $50.000</p>
+                <button class="add-to-cart" data-name="Locion Arabe 1" data-price="50000">Añadir al carrito</button>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/200?text=Locion+Arabe+2" alt="Locion Arabe 2">
+                <h3>Locion Arabe 2</h3>
+                <p>Descripción: Notas de especias y madera.</p>
+                <p>Precio: $60.000</p>
+                <button class="add-to-cart" data-name="Locion Arabe 2" data-price="60000">Añadir al carrito</button>
+            </div>
+            <!-- Agrega más productos según necesites -->
+        </div>
+        
+        <div id="products-dulces" class="products">
+            <h2>Lociones Dulces</h2>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/200?text=Locion+Dulce+1" alt="Locion Dulce 1">
+                <h3>Locion Dulce 1</h3>
+                <p>Descripción: Aroma a vainilla y caramelo.</p>
+                <p>Precio: $45.000</p>
+                <button class="add-to-cart" data-name="Locion Dulce 1" data-price="45000">Añadir al carrito</button>
+            </div>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/200?text=Locion+Dulce+2" alt="Locion Dulce 2">
+                <h3>Locion Dulce 2</h3>
+                <p>Descripción: Notas de frutas y azúcar.</p>
+                <p>Precio: $55.000</p>
+                <button class="add-to-cart" data-name="Locion Dulce 2" data-price="55000">Añadir al carrito</button>
+            </div>
+            <!-- Agrega más -->
+        </div>
+        
+        <div id="products-frescas" class="products">
+            <h2>Lociones Frescas</h2>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/200?text=Locion+Fresca+1" alt="Locion Fresca 1">
+                <h3>Locion Fresca 1</h3>
+                <p>Descripción: Aroma cítrico y refrescante.</p>
+                <p>Precio: $40.000</p>
+                <button class="add-to-cart" data-name="Locion Fresca 1" data-price="40000">Añadir al carrito</button>
+            </div>
+            <!-- Agrega más -->
+        </div>
+        
+        <div id="products-florales" class="products">
+            <h2>Lociones Florales</h2>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/200?text=Locion+Floral+1" alt="Locion Floral 1">
+                <h3>Locion Floral 1</h3>
+                <p>Descripción: Notas de rosas y jazmín.</p>
+                <p>Precio: $50.000</p>
+                <button class="add-to-cart" data-name="Locion Floral 1" data-price="50000">Añadir al carrito</button>
+            </div>
+            <!-- Agrega más -->
+        </div>
+        
+        <div id="products-orientales" class="products">
+            <h2>Lociones Orientales</h2>
+            <div class="product-card">
+                <img src="https://via.placeholder.com/200?text=Locion+Oriental+1" alt="Locion Oriental 1">
+                <h3>Locion Oriental 1</h3>
+                <p>Descripción: Aroma a ámbar y sándalo.</p>
+                <p>Precio: $65.000</p>
+                <button class="add-to-cart" data-name="Locion Oriental 1" data-price="65000">Añadir al carrito</button>
+            </div>
+            <!-- Agrega más -->
+        </div>
+        
+        <div id="cart" class="cart">
+            <h2>Carrito de Compras</h2>
+            <div id="cart-items"></div>
+            <p>Total: <span id="total">0</span> COP</p>
+            <button id="checkout">Ir a WhatsApp</button>
+        </div>
+    </div>
+
+    <script>
+        const cart = [];
+        let total = 0;
+
+        document.getElementById('continue-btn').addEventListener('click', () => {
+            document.getElementById('continue-btn').style.display = 'none';
+            document.getElementById('categories').style.display = 'flex';
+        });
+
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.dataset.category;
+                document.querySelectorAll('.products').forEach(prod => prod.style.display = 'none');
+                document.getElementById(`products-${category}`).style.display = 'flex';
+                document.getElementById('cart').style.display = 'block';
+            });
+        });
+
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const name = btn.dataset.name;
+                const price = parseInt(btn.dataset.price);
+                const existingItem = cart.find(item => item.name === name);
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({ name, price, quantity: 1 });
+                }
+                updateCart();
+            });
+        });
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            cartItems.innerHTML = '';
+            total = 0;
+            cart.forEach(item => {
+                const div = document.createElement('div');
+                div.classList.add('cart-item');
+                div.textContent = `${item.name} x${item.quantity} - $${item.price * item.quantity}`;
+                cartItems.appendChild(div);
+                total += item.price * item.quantity;
+            });
+            document.getElementById('total').textContent = total;
+        }
+
+        document.getElementById('checkout').addEventListener('click', () => {
+            if (cart.length > 0) {
+                let message = 'Hola, quiero comprar:\n';
+                cart.forEach(item => {
+                    message += `${item.name} x${item.quantity} - $${item.price * item.quantity}\n`;
+                });
+                message += `Total: $${total}`;
+                const whatsappUrl = `https://wa.me/573117897257?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+            } else {
+                alert('El carrito está vacío.');
+            }
+        });
+    </script>
+</body>
+</html>
